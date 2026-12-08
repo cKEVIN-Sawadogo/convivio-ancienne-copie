@@ -2,7 +2,9 @@
 
 Plateforme SaaS multi-tenant de gestion d'événements : invitation à code QR signé, RSVP, plan de table, cagnotte, galerie photo et pointage à l'entrée.
 
-Conçue, développée et mise en production par une seule personne. En exploitation sur [conviviotech.com](https://conviviotech.com).
+J'ai conçu le produit et l'architecture et je pilote le développement. Le code est écrit avec Claude Code sous ma direction. Je fais les revues, les tests et le déploiement. En exploitation sur [conviviotech.com](https://conviviotech.com).
+
+L'histoire du projet et les choix qui ont compté sont racontés dans [l'étude de cas du portfolio](https://ckevin-sawadogo.github.io/projets/convivio/).
 
 ---
 
@@ -42,7 +44,7 @@ Toute route qui touche un événement traverse `tenant_required`, qui charge le 
 Un QR valide pour un mariage est rejeté à la porte d'un autre. Sans cela, un identifiant d'invité deviné ou recyclé suffirait à entrer.
 
 **3. Les fournisseurs de paiement sont derrière une interface commune.**
-`get_provider(devise)` route vers Stripe pour CAD/USD/EUR et vers CinetPay pour le XOF (mobile money d'Afrique de l'Ouest). Ajouter un fournisseur, c'est implémenter la même interface — pas toucher au code appelant. Cette décision est ce qui rend le produit utilisable des deux côtés de l'Atlantique.
+`get_provider(devise)` route vers Stripe pour CAD/USD/EUR et vers CinetPay pour le XOF (mobile money d'Afrique de l'Ouest). Ajouter un fournisseur, c'est implémenter la même interface, sans toucher au code appelant. Cette décision est ce qui rend le produit utilisable des deux côtés de l'Atlantique.
 
 **4. Les migrations sont idempotentes et s'appliquent au démarrage.**
 Chaque migration vérifie l'existence de la colonne ou de l'index avant de l'ajouter, et on n'exécute jamais de `downgrade` en production : on ajoute une migration. Le déploiement se réduit à `docker compose up -d`, sans étape manuelle à oublier sous pression.
@@ -80,9 +82,10 @@ Le code d'exploitation, les documents commerciaux et les données d'événements
 
 ## Licence
 
-Code publié à des fins de démonstration et d'évaluation technique. Tous droits réservés — voir `LICENSE`.
+Code publié à des fins de démonstration et d'évaluation technique. Tous droits réservés, voir `LICENSE`.
 
 ---
 
-**Christian Kevin Sawadogo** — Chicoutimi, Québec
+**Christian Kevin Sawadogo**, Chicoutimi (Québec)
 Étudiant en génie informatique, Université du Québec à Chicoutimi
+[Portfolio](https://ckevin-sawadogo.github.io) · [christiankevinsawadogo@gmail.com](mailto:christiankevinsawadogo@gmail.com)
